@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.vehicleRoutes = void 0;
+const express_1 = require("express");
+const vehicle_controller_1 = require("../controllers/vehicle.controller");
+const validate_middleware_1 = require("../middlewares/validate.middleware");
+const common_schema_1 = require("../schemas/common.schema");
+const vehicle_schema_1 = require("../schemas/vehicle.schema");
+exports.vehicleRoutes = (0, express_1.Router)();
+exports.vehicleRoutes.get("/", (0, validate_middleware_1.validate)(vehicle_schema_1.vehicleQuerySchema), vehicle_controller_1.listVehicles);
+exports.vehicleRoutes.post("/", (0, validate_middleware_1.validate)(vehicle_schema_1.createVehicleSchema), vehicle_controller_1.createVehicle);
+exports.vehicleRoutes.get("/:id", (0, validate_middleware_1.validate)(common_schema_1.idParamSchema), vehicle_controller_1.getVehicle);
+exports.vehicleRoutes.patch("/:id", (0, validate_middleware_1.validate)(vehicle_schema_1.updateVehicleSchema), vehicle_controller_1.updateVehicle);
+exports.vehicleRoutes.delete("/:id", (0, validate_middleware_1.validate)(common_schema_1.idParamSchema), vehicle_controller_1.deleteVehicle);

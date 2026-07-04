@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.profileRoutes = void 0;
+const express_1 = require("express");
+const profile_controller_1 = require("../controllers/profile.controller");
+const validate_middleware_1 = require("../middlewares/validate.middleware");
+const profile_schema_1 = require("../schemas/profile.schema");
+exports.profileRoutes = (0, express_1.Router)();
+exports.profileRoutes.get("/", profile_controller_1.getProfile);
+exports.profileRoutes.patch("/", (0, validate_middleware_1.validate)(profile_schema_1.updateProfileSchema), profile_controller_1.updateProfile);
+exports.profileRoutes.patch("/password", (0, validate_middleware_1.validate)(profile_schema_1.changePasswordSchema), profile_controller_1.changePassword);

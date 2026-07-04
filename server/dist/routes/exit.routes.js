@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.exitRoutes = void 0;
+const express_1 = require("express");
+const exit_controller_1 = require("../controllers/exit.controller");
+const validate_middleware_1 = require("../middlewares/validate.middleware");
+const exit_schema_1 = require("../schemas/exit.schema");
+exports.exitRoutes = (0, express_1.Router)();
+exports.exitRoutes.get("/preview", (0, validate_middleware_1.validate)(exit_schema_1.exitPreviewSchema), exit_controller_1.previewExit);
+exports.exitRoutes.post("/", (0, validate_middleware_1.validate)(exit_schema_1.registerExitSchema), exit_controller_1.registerExit);

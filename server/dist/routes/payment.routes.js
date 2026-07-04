@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.paymentRoutes = void 0;
+const express_1 = require("express");
+const payment_controller_1 = require("../controllers/payment.controller");
+const validate_middleware_1 = require("../middlewares/validate.middleware");
+const common_schema_1 = require("../schemas/common.schema");
+const payment_schema_1 = require("../schemas/payment.schema");
+exports.paymentRoutes = (0, express_1.Router)();
+exports.paymentRoutes.get("/", (0, validate_middleware_1.validate)(payment_schema_1.paymentQuerySchema), payment_controller_1.listPayments);
+exports.paymentRoutes.get("/:id", (0, validate_middleware_1.validate)(common_schema_1.idParamSchema), payment_controller_1.getPayment);
+exports.paymentRoutes.patch("/:id/pay", (0, validate_middleware_1.validate)(common_schema_1.idParamSchema), payment_controller_1.markPaymentAsPaid);

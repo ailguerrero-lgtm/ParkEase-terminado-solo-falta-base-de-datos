@@ -1,0 +1,30 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.apiRoutes = void 0;
+const express_1 = require("express");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const app_error_1 = require("../utils/app-error");
+const auth_routes_1 = require("./auth.routes");
+const dashboard_routes_1 = require("./dashboard.routes");
+const entry_routes_1 = require("./entry.routes");
+const exit_routes_1 = require("./exit.routes");
+const payment_routes_1 = require("./payment.routes");
+const profile_routes_1 = require("./profile.routes");
+const space_routes_1 = require("./space.routes");
+const vehicle_routes_1 = require("./vehicle.routes");
+exports.apiRoutes = (0, express_1.Router)();
+exports.apiRoutes.get("/health", (_req, res) => {
+    res.json({ success: true, data: { status: "ok", service: "ParkEase API" } });
+});
+exports.apiRoutes.use("/auth", auth_routes_1.authRoutes);
+exports.apiRoutes.use(auth_middleware_1.authenticate);
+exports.apiRoutes.use("/dashboard", dashboard_routes_1.dashboardRoutes);
+exports.apiRoutes.use("/vehicles", vehicle_routes_1.vehicleRoutes);
+exports.apiRoutes.use("/entries", entry_routes_1.entryRoutes);
+exports.apiRoutes.use("/exits", exit_routes_1.exitRoutes);
+exports.apiRoutes.use("/spaces", space_routes_1.spaceRoutes);
+exports.apiRoutes.use("/payments", payment_routes_1.paymentRoutes);
+exports.apiRoutes.use("/profile", profile_routes_1.profileRoutes);
+exports.apiRoutes.use((req, _res, next) => {
+    next(new app_error_1.AppError(404, `Ruta no encontrada: ${req.method} /api${req.path}`));
+});
